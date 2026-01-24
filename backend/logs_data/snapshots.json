@@ -1,0 +1,32 @@
+[
+  {
+    "timestamp": "2025-12-30T07:36:03.139851",
+    "root_hash": "c5213114055f22b01c108a8d18fe7777aab77ed47437ce19f8618a52f968e0c0",
+    "batch_range": [
+      0,
+      19
+    ],
+    "batch_hash": "5eb6c5e5018f5d6595320ef958a100e518c8a530ff5e040e09398d71a6579dd6",
+    "log_count": 20
+  },
+  {
+    "timestamp": "2025-12-30T07:44:49.936822",
+    "root_hash": "05dc72fa7eb447828d139a98dd5fa679f01eee3bd93c89eef22c0083f5c46a67",
+    "batch_range": [
+      20,
+      40
+    ],
+    "batch_hash": "7eafb20f8fc24644cca7a0a8cf49da59e96ee6b92d367ae76bea5bd7c9da65e3",
+    "log_count": 21
+  },
+  {
+    "timestamp": "2026-01-02T14:43:41.150138",
+    "root_hash": "5072a97add4b07ad5654aeca8485b197ccae8fb099aea6ca0da7b97431248c21",
+    "batch_range": [
+      40,
+      81
+    ],
+    "batch_hash": "c4ddf62542c0e279822f59bc92d667a63c1f3712dde9f06e6d9ce071c3683dfd",
+    "log_count": 42
+  }
+]
