@@ -735,21 +735,23 @@ async def test_suspicious(_api_key: bool = Depends(require_api_key)):
                 # send ntfy notification for very high-confidence threats
                 try:
                     if v.get("score", 0) >= 0.85:
-                            try:
-                                logger.info("Attempting ntfy send...")
-                                success = send_ntfy(
-                                    title="🚨 Critical Threat Detected",
-                                    message=f"Confidence: {v.get('score')*100:.0f}%\n{v.get('explanation','')}\nRecommended: {v.get('recommended_action', v.get('label'))}",
-                                    priority="urgent",
-                                    tags=["warning", "skull", "robot"],
-                                    actions=[{"action": "view", "label": "Open Dashboard", "url": "http://localhost:5174"}]
-                                )
-                                if success:
-                                    logger.info("ntfy send result: success")
-                                else:
-                                    logger.error("ntfy send result: failed")
-                            except Exception as e:
-                                logger.warning("Failed to send ntfy for suspicious: %s", e)
+                        try:
+                            logger.info("Attempting ntfy send...")
+                            success = send_ntfy(
+                                title="🚨 Critical Threat Detected",
+                                message=f"Confidence: {v.get('score')*100:.0f}%\n{v.get('explanation','')}\nRecommended: {v.get('recommended_action', v.get('label'))}",
+                                priority="urgent",
+                                tags=["warning", "skull", "robot"],
+                                actions=[{"action": "view", "label": "Open Dashboard", "url": "http://localhost:5174"}]
+                            )
+                            if success:
+                                logger.info("ntfy send result: success")
+                            else:
+                                logger.error("ntfy send result: failed")
+                        except Exception as e:
+                            logger.warning("Failed to send ntfy for suspicious: %s", e)
+                except Exception as e:
+                    logger.warning("Failed to send ntfy for suspicious: %s", e)
 
 
         except Exception as e:
