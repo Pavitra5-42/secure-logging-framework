@@ -21,7 +21,7 @@ interface Log {
   verdict?: Verdict;
 }
 
-const API_URL = '/api';
+const API_URL = 'http://localhost:8000';
 
 const SAMPLE_LOGS = [
   {
@@ -204,6 +204,55 @@ export default function Logs() {
       }
     } catch (error) {
       console.error('Failed to generate logs:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  
+  const triggerSuspicious = async () => {
+    setIsLoading(true);
+    try {
+      console.log('Calling:', `${API_URL}/api/test/suspicious`);
+      const response = await fetch(`${API_URL}/api/test/suspicious`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+      });
+      console.log('Response status:', response.status);
+      if (response.ok) {
+        const data = await response.json();
+        console.log('Success:', data);
+        setTimeout(() => fetchLogs(), 500);
+      } else {
+        const error = await response.text();
+        console.error('Error:', response.status, error);
+      }
+    } catch (error) {
+      console.error('Failed:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const triggerTamper = async () => {
+    setIsLoading(true);
+    try {
+      console.log('Calling:', `${API_URL}/api/test/tamper`);
+      const response = await fetch(`${API_URL}/api/test/tamper`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+      });
+      console.log('Response status:', response.status);
+      if (response.ok) {
+        const data = await response.json();
+        console.log('Success:', data);
+        setTimeout(() => fetchLogs(), 500);
+      } else {
+        const error = await response.text();
+        console.error('Error:', response.status, error);
+      }
+    } catch (error) {
+      console.error('Failed:', error);
     } finally {
       setIsLoading(false);
     }
@@ -471,3 +520,10 @@ useEffect(() => {
     </div>
   );
 }
+
+
+
+
+
+
+
